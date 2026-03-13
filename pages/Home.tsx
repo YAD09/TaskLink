@@ -60,61 +60,94 @@ const SpotlightCard = ({ children, className = "" }: { children?: React.ReactNod
 
 const FeatureBento = () => {
   return (
-    <div id="features" className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-7xl mx-auto px-6 py-24 scroll-mt-20">
-      {/* Large Card */}
-      <SpotlightCard className="md:col-span-2 md:row-span-2 !p-0 overflow-hidden group">
-        <div className="p-10 relative z-10">
-          <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-500/20 flex items-center justify-center mb-6 border border-indigo-100 dark:border-indigo-500/30">
-            <ShieldCheck className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+    <div id="features" className="max-w-7xl mx-auto px-6 py-24 scroll-mt-20">
+      <div className="text-center mb-16">
+        <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">Why choose TaskLink?</h2>
+        <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Built from the ground up to provide the ultimate student earning experience.</p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Large Card */}
+        <SpotlightCard className="md:col-span-2 md:row-span-2 !p-0 overflow-hidden group border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B101B]">
+          <div className="p-10 relative z-10">
+            <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-500/20 flex items-center justify-center mb-6 border border-indigo-100 dark:border-indigo-500/30">
+              <ShieldCheck className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+            </div>
+            <h3 className="text-3xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight">Escrow Secured Payments</h3>
+            <p className="text-slate-600 dark:text-slate-400 text-lg max-w-md">
+              We hold the funds safely until the work is approved. Neither party can scam the other.
+            </p>
           </div>
-          <h3 className="text-3xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight">Escrow Secured Payments</h3>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-md">
-            We hold the funds safely until the work is approved. Neither party can scam the other.
-          </p>
-        </div>
-        <div className="absolute right-0 bottom-0 w-2/3 h-2/3 bg-gradient-to-t from-indigo-50 to-transparent dark:from-indigo-950/50 border-t border-l border-slate-100 dark:border-slate-800 rounded-tl-3xl overflow-hidden translate-y-4 translate-x-4 transition-transform group-hover:translate-x-2 group-hover:translate-y-2">
-          <div className="p-6">
-            <div className="flex items-center justify-between mb-4 border-b border-slate-200 dark:border-white/5 pb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700"></div>
-                <div className="h-2 w-24 bg-slate-200 dark:bg-slate-700 rounded"></div>
+          <div className="absolute right-0 bottom-0 w-2/3 h-2/3 bg-gradient-to-t from-indigo-50 to-transparent dark:from-indigo-950/50 border-t border-l border-slate-100 dark:border-slate-800 rounded-tl-3xl overflow-hidden translate-y-4 translate-x-4 transition-transform group-hover:translate-x-2 group-hover:translate-y-2">
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-4 border-b border-slate-200 dark:border-white/5 pb-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+                  <div className="h-2 w-24 bg-slate-200 dark:bg-slate-700 rounded"></div>
+                </div>
+                <div className="px-2 py-1 rounded-full bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400 text-xs font-bold border border-green-200 dark:border-green-500/30">
+                  Funds Locked
+                </div>
               </div>
-              <div className="px-2 py-1 rounded-full bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400 text-xs font-bold border border-green-200 dark:border-green-500/30">
-                Funds Locked
+              <div className="space-y-3">
+                <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded"></div>
+                <div className="h-2 w-2/3 bg-slate-200 dark:bg-slate-800 rounded"></div>
               </div>
             </div>
-            <div className="space-y-3">
-              <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded"></div>
-              <div className="h-2 w-2/3 bg-slate-200 dark:bg-slate-800 rounded"></div>
+          </div>
+        </SpotlightCard>
+
+        {/* Tall Card */}
+        <SpotlightCard className="md:row-span-2 border-slate-200 dark:border-slate-800 bg-gradient-to-b from-white to-slate-50 dark:from-[#0B101B] dark:to-[#050912]">
+          <div className="flex flex-col h-full">
+            <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-500/20 flex items-center justify-center mb-6 border border-blue-100 dark:border-blue-500/30">
+              <Zap className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+            </div>
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">AI Pricing</h3>
+            <p className="text-slate-600 dark:text-slate-400 text-sm mb-8 flex-1">
+              Our AI analyzes task complexity to suggest fair market rates instantly.
+            </p>
+
+            <div className="mt-auto bg-slate-100 dark:bg-slate-900/50 rounded-xl p-4 border border-slate-200 dark:border-slate-800 transition-transform hover:scale-[1.02]">
+              <div className="flex justify-between items-center mb-2">
+                <span className="text-xs text-slate-500">Suggested</span>
+                <span className="text-xs font-bold text-slate-900 dark:text-white">₹850</span>
+              </div>
+              <div className="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div className="bg-blue-500 w-3/4 h-full rounded-full"></div>
+              </div>
             </div>
           </div>
-        </div>
-      </SpotlightCard>
+        </SpotlightCard>
 
-      {/* Tall Card */}
-      <SpotlightCard className="md:row-span-2 border-slate-200 dark:border-slate-800 bg-gradient-to-b from-white to-slate-50 dark:from-[#0B101B] dark:to-[#050912]">
-        <div className="flex flex-col h-full">
-          <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-500/20 flex items-center justify-center mb-6 border border-blue-100 dark:border-blue-500/30">
-            <Zap className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-          </div>
-          <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">AI Pricing</h3>
-          <p className="text-slate-600 dark:text-slate-400 text-sm mb-8 flex-1">
-            Our Gemini AI analyzes task complexity to suggest fair market rates instantly.
-          </p>
+        {/* New Card 1 */}
+        <SpotlightCard className="border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B101B]">
+           <div className="w-10 h-10 rounded-lg bg-green-50 dark:bg-green-500/20 flex items-center justify-center mb-4 border border-green-100 dark:border-green-500/30">
+              <Users className="w-5 h-5 text-green-600 dark:text-green-400" />
+           </div>
+           <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Verified Peers</h3>
+           <p className="text-slate-600 dark:text-slate-400 text-sm">Every user is a verified college student. Work within a trusted academic network.</p>
+        </SpotlightCard>
 
-          <div className="mt-auto bg-slate-100 dark:bg-slate-900/50 rounded-xl p-4 border border-slate-200 dark:border-slate-800">
-            <div className="flex justify-between items-center mb-2">
-              <span className="text-xs text-slate-500">Suggested</span>
-              <span className="text-xs font-bold text-slate-900 dark:text-white">₹850</span>
-            </div>
-            <div className="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
-              <div className="bg-blue-500 w-3/4 h-full rounded-full"></div>
-            </div>
-          </div>
-        </div>
-      </SpotlightCard>
+        {/* New Card 2 */}
+        <SpotlightCard className="border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B101B]">
+           <div className="w-10 h-10 rounded-lg bg-purple-50 dark:bg-purple-500/20 flex items-center justify-center mb-4 border border-purple-100 dark:border-purple-500/30">
+              <MessageCircle className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+           </div>
+           <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Real-time Chat</h3>
+           <p className="text-slate-600 dark:text-slate-400 text-sm">Communicate instantly with task owners and freelancers to clarify requirements.</p>
+        </SpotlightCard>
 
+        {/* New Card 3 */}
+        <SpotlightCard className="border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B101B]">
+           <div className="w-10 h-10 rounded-lg bg-amber-50 dark:bg-amber-500/20 flex items-center justify-center mb-4 border border-amber-100 dark:border-amber-500/30">
+              <Star className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+           </div>
+           <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Reputation System</h3>
+           <p className="text-slate-600 dark:text-slate-400 text-sm">Build your profile with ratings and reviews to unlock higher-paying opportunities.</p>
+        </SpotlightCard>
 
+      </div>
     </div>
   );
 };
@@ -218,6 +251,26 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
               </button>
             </Link>
           </div>
+
+          {/* Social Proof / Stats */}
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-slate-200 dark:border-white/10 opacity-80 animate-fade-in" style={{animationDelay: "0.2s"}}>
+            <div className="flex flex-col items-center justify-center">
+              <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">5k+</span>
+              <span className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Active Students</span>
+            </div>
+            <div className="flex flex-col items-center justify-center">
+              <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">₹1.2M</span>
+              <span className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Earned on TaskLink</span>
+            </div>
+            <div className="flex flex-col items-center justify-center">
+              <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">12k+</span>
+              <span className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Tasks Completed</span>
+            </div>
+            <div className="flex flex-col items-center justify-center">
+              <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">4.9/5</span>
+              <span className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Average Rating</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -238,26 +291,27 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
 
       {/* Steps / Process */}
       <div id="how-it-works" className="py-32 px-6 max-w-7xl mx-auto border-t border-slate-200 dark:border-white/5 scroll-mt-20">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-          <div>
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">How it works</h2>
-            <p className="text-slate-600 dark:text-slate-400 max-w-md">Simple, secure, and designed for student life.</p>
-          </div>
-          <Link to="/auth" className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 flex items-center gap-2 text-sm font-bold">
-            Get Started <ArrowRight className="w-4 h-4" />
-          </Link>
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">How it works</h2>
+          <p className="text-slate-600 dark:text-slate-400 max-w-xl mx-auto text-lg">Your path to earning starts with 3 simple steps.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          {/* Connector line */}
+          <div className="hidden md:block absolute top-[44px] left-[15%] right-[15%] h-[2px] bg-gradient-to-r from-transparent via-indigo-500/30 to-transparent"></div>
+          
           {[
-            { step: "01", title: "Post a Task", desc: "Describe what you need. Our AI helps you price it fairly in seconds." },
-            { step: "02", title: "Secure Funds", desc: "Deposit money into escrow. It stays safe until you're 100% satisfied." },
-            { step: "03", title: "Get it Done", desc: "Verified students complete the work. Approve and release payment." }
+            { step: "01", title: "Find or Post", desc: "Describe what you need, or browse open tasks. Our AI helps price it fairly in seconds.", icon: <Search className="w-8 h-8 text-indigo-600 dark:text-indigo-400" /> },
+            { step: "02", title: "Secure Funds", desc: "Deposit money into escrow for peace of mind. It stays safe until you're satisfied.", icon: <Lock className="w-8 h-8 text-indigo-600 dark:text-indigo-400" /> },
+            { step: "03", title: "Get it Done", desc: "Collaborate, submit your work, and release payment effortlessly when completed.", icon: <CheckCircle2 className="w-8 h-8 text-indigo-600 dark:text-indigo-400" /> }
           ].map((item, i) => (
-            <div key={i} className="border-t border-slate-200 dark:border-slate-800 pt-8 group cursor-default">
-              <span className="text-xs font-mono text-indigo-600 dark:text-indigo-500 mb-4 block group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors">{item.step}</span>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:translate-x-2 transition-transform">{item.title}</h3>
-              <p className="text-slate-600 dark:text-slate-500 group-hover:text-slate-800 dark:group-hover:text-slate-400 transition-colors leading-relaxed">
+            <div key={i} className="relative group cursor-default text-center px-4">
+              <div className="w-24 h-24 mx-auto bg-white dark:bg-[#0B101B] border-2 border-slate-100 dark:border-slate-800 rounded-full flex items-center justify-center mb-6 shadow-xl shadow-slate-200 dark:shadow-[0_0_30px_rgba(0,0,0,0.5)] group-hover:scale-110 group-hover:border-indigo-500/50 transition-all duration-300 relative z-10">
+                {item.icon}
+              </div>
+              <span className="text-xs font-bold text-indigo-600 dark:text-indigo-500 mb-3 block tracking-widest uppercase">{`Step ${item.step}`}</span>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">{item.title}</h3>
+              <p className="text-slate-600 dark:text-slate-500 group-hover:text-slate-800 dark:group-hover:text-slate-300 transition-colors leading-relaxed">
                 {item.desc}
               </p>
             </div>
