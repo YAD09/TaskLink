@@ -9,7 +9,7 @@ import {
   PenTool, Coffee, Code, GraduationCap,
   School, Smartphone, Shield, Fingerprint, Clock,
   MessageCircle, Users, Layout, CreditCard,
-  ChevronRight, Lock, Gift, Heart, Briefcase
+  ChevronRight, ChevronDown, Lock, Gift, Heart, Briefcase, Bell, Plus, Menu
 } from 'lucide-react';
 import { User } from '../types';
 
@@ -263,42 +263,112 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
       <div className="fixed top-0 left-0 right-0 h-32 bg-gradient-to-b from-slate-50 dark:from-[#030712] to-transparent z-10 pointer-events-none transition-colors duration-300"></div>
 
       {/* Navbar */}
-      <nav className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b ${scrolled ? 'bg-white/80 dark:bg-[#030712]/80 backdrop-blur-xl border-slate-200 dark:border-white/5 py-4' : 'bg-transparent border-transparent py-6'}`}>
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-[0_0_15px_rgba(99,102,241,0.5)]">
-              <span className="font-bold text-white text-sm">TL</span>
+      {/* Navbar Container */}
+      <nav className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/95 dark:bg-[#030712]/95 backdrop-blur-md border-b border-slate-200 dark:border-white/5 shadow-sm' : 'bg-transparent border-b border-transparent'}`}>
+        {/* Top Header */}
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-12">
+          {/* Logo & Student Status */}
+          <div className="flex items-center gap-10">
+            <Link to="/" className="flex items-center gap-3 shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-white flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+                <span className="font-black text-white dark:text-black text-sm">TL</span>
+              </div>
+              <span className="font-black text-xl tracking-tighter text-slate-900 dark:text-white">TaskLink</span>
+            </Link>
+
+            <div className="hidden xl:flex items-center gap-3 px-4 py-2 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20">
+               <div className="flex -space-x-2">
+                 {[1,2,3].map(i => (
+                   <div key={i} className="w-6 h-6 rounded-full border-2 border-white dark:border-slate-900 bg-slate-200 overflow-hidden">
+                     <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i+50}`} />
+                   </div>
+                 ))}
+               </div>
+               <p className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">420+ Live in IIT Bombay</p>
             </div>
-            <span className="font-semibold text-lg tracking-tight text-slate-900 dark:text-white">TaskLink</span>
           </div>
 
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-400">
-            <button onClick={() => scrollToSection('features')} className="hover:text-slate-900 dark:hover:text-white transition-colors">Features</button>
-            <button onClick={() => scrollToSection('how-it-works')} className="hover:text-slate-900 dark:hover:text-white transition-colors">How it works</button>
+          {/* Integrated Search Bar */}
+          <div className="flex-1 max-w-2xl hidden lg:block">
+            <div className="relative group">
+              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <Search className="h-4 w-4 text-slate-400 group-focus-within:text-slate-900 dark:group-focus-within:text-white transition-colors" />
+              </div>
+              <input
+                type="text"
+                className="block w-full pl-11 pr-32 py-2.5 border border-slate-200 dark:border-white/10 rounded-2xl bg-slate-100 dark:bg-white/5 text-sm placeholder-slate-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/5 focus:border-indigo-500/50 dark:focus:border-indigo-500/30 transition-all font-medium"
+                placeholder="Search by campus, skill, or task ID..."
+              />
+              <div className="absolute inset-y-0 right-0 py-1.5 pr-1.5 flex gap-1.5 items-center">
+                <button className="h-full px-3 rounded-xl bg-white dark:bg-white/10 border border-slate-200 dark:border-white/20 text-[10px] font-black uppercase text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Skills</button>
+                <div className="h-4 w-[1px] bg-slate-200 dark:bg-white/10"></div>
+                <button className="h-full px-3 rounded-xl bg-white dark:bg-white/10 border border-slate-200 dark:border-white/20 text-[10px] font-black uppercase text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">Campus</button>
+              </div>
+            </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <button onClick={toggleTheme} className="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
-              {darkMode ? '☀️' : '🌙'}
-            </button>
+          {/* User Controls */}
+          <div className="flex items-center gap-4 shrink-0">
+            <div className="hidden sm:flex items-center gap-2">
+              <button onClick={toggleTheme} className="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-slate-500">
+                {darkMode ? '☀️' : '🌙'}
+              </button>
+              <button className="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-slate-500">
+                <Bell className="w-5 h-5" />
+              </button>
+            </div>
+
             {user ? (
-              <Link to="/dashboard">
-                <button className="px-4 py-2 rounded-full bg-slate-900 dark:bg-white/10 hover:bg-slate-800 dark:hover:bg-white/20 text-white text-sm font-medium transition-colors border border-transparent dark:border-white/5">
-                  Dashboard
-                </button>
-              </Link>
-            ) : (
-              <>
-                <Link to="/auth" className="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Sign In</Link>
-                <Link to="/auth">
-                  <button className="px-5 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-black text-sm font-semibold hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors shadow-lg shadow-slate-200 dark:shadow-[0_0_20px_rgba(255,255,255,0.3)]">
-                    Get Started
+              <div className="flex items-center gap-3">
+                <Link to="/post">
+                  <button className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-sm shadow-lg shadow-indigo-600/20 transition-all active:scale-95">
+                    Post Task
                   </button>
                 </Link>
-              </>
+                <Link to="/dashboard">
+                  <div className="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800 p-0.5 border border-slate-200 dark:border-white/10">
+                    <img src={user.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.username}`} className="w-full h-full rounded-[inherit] object-cover" />
+                  </div>
+                </Link>
+              </div>
+            ) : (
+              <div className="flex items-center gap-3">
+                <Link to="/auth" className="hidden sm:block text-sm font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white px-3">Log In</Link>
+                <Link to="/auth">
+                  <button className="px-6 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-black rounded-xl font-bold text-sm hover:scale-[1.02] shadow-xl transition-all">
+                    Sign Up
+                  </button>
+                </Link>
+              </div>
             )}
+            
+            <button className="w-10 h-10 md:hidden flex items-center justify-center rounded-xl bg-slate-100 dark:bg-white/5">
+              <Menu className="w-6 h-6" />
+            </button>
           </div>
         </div>
+
+        {/* Categories Sub-nav (Fills space nicely) */}
+        {!scrolled && (
+          <div className="border-t border-slate-100 dark:border-white/5 bg-slate-50/50 dark:bg-black/20 hidden md:block">
+            <div className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between">
+              <div className="flex items-center gap-1">
+                {['Writing', 'Coding', 'Design', 'Research', 'Academic', 'Tutoring'].map((cat) => (
+                  <button key={cat} className="px-4 py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition-all uppercase tracking-widest leading-none">
+                    {cat}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-6">
+                <Link to="/tasks" className="text-[10px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest flex items-center gap-1.5 group">
+                  Explore Active Tasks <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <div className="h-4 w-[1px] bg-slate-200 dark:bg-white/10"></div>
+                <button className="text-[10px] font-black text-slate-500 hover:text-slate-900 transform transition-colors uppercase tracking-widest">Help Center</button>
+              </div>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Hero Section */}
@@ -460,16 +530,16 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
       </div>
 
       {/* Security Ecosystem Section */}
-      <div className="py-24 px-6 relative overflow-hidden bg-slate-900 text-white">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
+      <div className="py-24 px-6 relative overflow-hidden bg-white dark:bg-slate-900 text-slate-900 dark:text-white transition-colors duration-300 border-y border-slate-200 dark:border-white/5">
+        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.03] dark:opacity-10 pointer-events-none"></div>
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold mb-6 uppercase tracking-widest">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-bold mb-6 uppercase tracking-widest">
                 <Shield className="w-4 h-4" /> Military Grade Security
               </div>
-              <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tight">Your trust is our <br /><span className="text-indigo-400">greatest asset.</span></h2>
-              <p className="text-lg text-slate-400 mb-10 leading-relaxed max-w-xl">
+              <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tight text-slate-900 dark:text-white">Your trust is our <br /><span className="text-indigo-600 dark:text-indigo-400">greatest asset.</span></h2>
+              <p className="text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed max-w-xl">
                 We've built a multi-layered security ecosystem ensuring that every transaction, every task, and every interaction is verified and protected.
               </p>
               
@@ -480,12 +550,12 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
                    { icon: <Clock className="w-4 h-4" />, title: "24/7 Human Oversight", desc: "Our moderation team is always active to ensure community standards." }
                  ].map((item, i) => (
                    <div key={i} className="flex gap-4">
-                      <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-indigo-400">
+                      <div className="w-12 h-12 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center shrink-0 text-indigo-600 dark:text-indigo-400 shadow-sm dark:shadow-none">
                         {item.icon}
                       </div>
                       <div>
-                        <h4 className="font-bold text-lg mb-1">{item.title}</h4>
-                        <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
+                        <h4 className="font-bold text-lg mb-1 text-slate-900 dark:text-white">{item.title}</h4>
+                        <p className="text-slate-600 dark:text-slate-500 text-sm leading-relaxed">{item.desc}</p>
                       </div>
                    </div>
                  ))}
@@ -494,21 +564,21 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
 
             <div className="relative">
                <div className="absolute -inset-4 bg-indigo-500/20 rounded-[3rem] blur-3xl opacity-50"></div>
-               <div className="relative p-10 rounded-[3rem] bg-white/5 border border-white/10 backdrop-blur-xl">
+               <div className="relative p-10 rounded-[3rem] bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 backdrop-blur-xl shadow-2xl dark:shadow-none">
                   <div className="flex items-center justify-between mb-12">
                      <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold">P</div>
                         <div className="space-y-1">
-                          <p className="text-xs font-bold text-slate-400 uppercase">Poster</p>
-                          <p className="text-sm font-bold">Priya Verma</p>
+                          <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Poster</p>
+                          <p className="text-sm font-bold text-slate-900 dark:text-white">Priya Verma</p>
                         </div>
                      </div>
-                     <ArrowRight className="w-6 h-6 text-slate-600" />
+                     <ArrowRight className="w-6 h-6 text-slate-400 dark:text-slate-600" />
                      <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold">T</div>
                         <div className="space-y-1 text-right">
-                          <p className="text-xs font-bold text-slate-400 uppercase">Tasker</p>
-                          <p className="text-sm font-bold">Tarun Dev</p>
+                          <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Tasker</p>
+                          <p className="text-sm font-bold text-slate-900 dark:text-white">Tarun Dev</p>
                         </div>
                      </div>
                   </div>
@@ -516,21 +586,21 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
                   <div className="space-y-4 mb-8">
                      <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                           <ShieldCheck className="w-5 h-5 text-indigo-400" />
-                           <span className="text-sm font-bold">Funds Secured in Escrow</span>
+                           <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                           <span className="text-sm font-bold text-slate-900 dark:text-white">Funds Secured in Escrow</span>
                         </div>
-                        <span className="text-xs font-bold text-indigo-400">₹1,500</span>
+                        <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">₹1,500</span>
                      </div>
-                     <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between opacity-50">
+                     <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-between opacity-60">
                         <div className="flex items-center gap-3">
-                           <CheckCircle2 className="w-5 h-5 text-slate-500" />
-                           <span className="text-sm font-bold">Work Submitted</span>
+                           <CheckCircle2 className="w-5 h-5 text-slate-400 dark:text-slate-500" />
+                           <span className="text-sm font-bold text-slate-700 dark:text-slate-300">Work Submitted</span>
                         </div>
-                        <span className="text-xs font-bold text-slate-500 italic">Pending...</span>
+                        <span className="text-xs font-bold text-slate-400 dark:text-slate-500 italic">Pending...</span>
                      </div>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-white text-slate-900 text-center font-bold text-sm">
+                  <div className="p-6 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-100 dark:border-slate-700 text-center font-bold text-sm shadow-lg dark:shadow-none">
                      System Monitoring Transaction...
                   </div>
                </div>
@@ -539,16 +609,17 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
         </div>
       </div>
 
+
       {/* Community Pulse Section */}
       <div className="py-24 px-6 max-w-7xl mx-auto">
-        <div className="p-12 md:p-20 rounded-[4rem] bg-indigo-600 text-white relative overflow-hidden shadow-2xl shadow-indigo-500/40">
+        <div className="p-12 md:p-20 rounded-[4rem] bg-indigo-600 dark:bg-indigo-600 text-white relative overflow-hidden shadow-2xl shadow-indigo-500/40">
            <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
            <div className="absolute bottom-0 left-0 w-64 h-64 bg-black/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
            
            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
                 <h2 className="text-4xl md:text-6xl font-black mb-8 leading-tight">Join the student <br />movement.</h2>
-                <p className="text-xl text-indigo-100 mb-10 max-w-md leading-relaxed">
+                <p className="text-xl text-indigo-50 mb-10 max-w-md leading-relaxed">
                   We're more than a marketplace. We're a community of thousands building the future of peer-to-peer student economies.
                 </p>
                 <div className="flex gap-4">
@@ -578,8 +649,8 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
                    { label: "User Satisfaction", value: "98%" }
                  ].map((stat, i) => (
                    <div key={i} className="p-6 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-colors cursor-default">
-                      <p className="text-4xl font-black mb-1">{stat.value}</p>
-                      <p className="text-xs font-bold uppercase tracking-widest text-indigo-200">{stat.label}</p>
+                      <p className="text-4xl font-black mb-1 text-white">{stat.value}</p>
+                      <p className="text-xs font-bold uppercase tracking-widest text-indigo-100">{stat.label}</p>
                    </div>
                  ))}
               </div>
@@ -587,19 +658,19 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
         </div>
       </div>
 
-      {/* Live Marketplace Activity */}
+      {/* Live Marketplace Activity Section */}
       <div className="py-24 px-6 max-w-7xl mx-auto">
-        <div className="bg-slate-900 dark:bg-[#0B101B] rounded-[3rem] p-8 md:p-16 border border-slate-800 relative overflow-hidden group">
+        <div className="bg-white dark:bg-[#0B101B] rounded-[3rem] p-8 md:p-16 border border-slate-200 dark:border-slate-800 relative overflow-hidden group shadow-sm dark:shadow-none transition-colors duration-300">
           <div className="absolute top-0 right-0 p-8">
-            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-[10px] font-black uppercase tracking-widest">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Live Activity
+            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-600 dark:text-green-400 text-[10px] font-black uppercase tracking-widest">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-600 dark:bg-green-500 animate-pulse"></span> Live Activity
             </div>
           </div>
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Marketplace <br /><span className="text-indigo-400">Pulse.</span></h2>
-              <p className="text-slate-400 text-lg mb-10 max-w-md">Real students making real progress. See the latest transactions and collaborations happening across our network.</p>
+              <h2 className="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6">Marketplace <br /><span className="text-indigo-600 dark:text-indigo-400">Pulse.</span></h2>
+              <p className="text-slate-600 dark:text-slate-400 text-lg mb-10 max-w-md">Real students making real progress. See the latest transactions and collaborations happening across our network.</p>
               
               <div className="space-y-4">
                 {[
@@ -607,19 +678,19 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
                   { user: "Sneha K.", task: "History Essay", price: "₹450", time: "15m ago", type: "Paid" },
                   { user: "Kevin D.", task: "Logo Design", price: "₹800", time: "24m ago", type: "Hired" }
                 ].map((item, i) => (
-                  <div key={i} className="flex items-center justify-between p-5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all group/item">
+                  <div key={i} className="flex items-center justify-between p-5 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/10 transition-all group/item shadow-sm dark:shadow-none">
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold border border-indigo-500/30">
+                      <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold border border-indigo-200 dark:border-indigo-500/30">
                         {item.user[0]}
                       </div>
                       <div>
-                        <p className="text-sm font-bold text-white">{item.user}</p>
-                        <p className="text-xs text-slate-500">{item.task}</p>
+                        <p className="text-sm font-bold text-slate-900 dark:text-white">{item.user}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-500">{item.task}</p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm font-black text-indigo-400">{item.price}</p>
-                      <p className="text-[10px] font-bold text-slate-600 uppercase tracking-tighter">{item.time}</p>
+                      <p className="text-sm font-black text-indigo-600 dark:text-indigo-400">{item.price}</p>
+                      <p className="text-[10px] font-bold text-slate-400 dark:text-slate-600 uppercase tracking-tighter">{item.time}</p>
                     </div>
                   </div>
                 ))}
@@ -672,32 +743,33 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
         </div>
       </div>
 
-      {/* Campus Connectivity Hub */}
+      {/* Campus Connectivity Hub Section */}
       <div className="py-24 px-6 max-w-7xl mx-auto overflow-hidden">
-        <div className="relative rounded-[3rem] bg-slate-900 border border-slate-800 p-12 md:p-24 overflow-hidden group">
-          <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(99,102,241,0.1),transparent_70%)]"></div>
+        <div className="relative rounded-[3rem] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-12 md:p-24 overflow-hidden group shadow-sm dark:shadow-none transition-colors duration-300">
+          <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(99,102,241,0.05),transparent_70%)] dark:bg-[radial-gradient(circle_at_50%_50%,rgba(99,102,241,0.1),transparent_70%)]"></div>
           
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[10px] font-black uppercase tracking-[0.2em] mb-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-[10px] font-black uppercase tracking-[0.2em] mb-8">
                 <Globe className="w-3 h-3" /> Hyper-Local Network
               </div>
-              <h2 className="text-4xl md:text-6xl font-black text-white mb-8 leading-[1.1]">Connecting <br /><span className="text-indigo-400">every campus.</span></h2>
-              <p className="text-lg text-slate-400 mb-10 leading-relaxed max-w-xl">
+              <h2 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white mb-8 leading-[1.1]">Connecting <br /><span className="text-indigo-600 dark:text-indigo-400">every campus.</span></h2>
+              <p className="text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed max-w-xl">
                 TaskLink isn't just an app; it's a bridge between institutions. Collaborate with the brightest minds across the country or find someone in the hostel next door.
               </p>
               
               <div className="grid grid-cols-2 gap-8">
                 <div>
-                  <p className="text-3xl font-black text-white mb-2">15,000+</p>
-                  <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">Cross-Campus Tasks</p>
+                  <p className="text-3xl font-black text-slate-900 dark:text-white mb-2">15,000+</p>
+                  <p className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Cross-Campus Tasks</p>
                 </div>
                 <div>
-                  <p className="text-3xl font-black text-white mb-2">45 SEC</p>
-                  <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">Avg. Match Time</p>
+                  <p className="text-3xl font-black text-slate-900 dark:text-white mb-2">45 SEC</p>
+                  <p className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Avg. Match Time</p>
                 </div>
               </div>
             </div>
+
 
             <div className="relative">
               {/* Animated Map Mockup */}
@@ -974,3 +1046,5 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
     </div>
   );
 };
+
+export default Home;
