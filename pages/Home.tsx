@@ -21,6 +21,91 @@ interface HomeProps {
 
 const COLLEGES = ["IIT Bombay", "Delhi University", "BITS Pilani", "VIT Vellore", "SRM", "Manipal", "Amity", "Christ", "NIFT", "IIT Delhi"];
 
+const CATEGORIES = [
+  { icon: <PenTool className="w-6 h-6" />, name: "Writing & Content", count: "1.2k+ tasks", color: "blue" },
+  { icon: <Code className="w-6 h-6" />, name: "Coding & Tech", count: "850+ tasks", color: "purple" },
+  { icon: <Layout className="w-6 h-6" />, name: "Design & Creative", count: "640+ tasks", color: "pink" },
+  { icon: <GraduationCap className="w-6 h-6" />, name: "Academic Help", count: "2.1k+ tasks", color: "indigo" },
+  { icon: <Search className="w-6 h-6" />, name: "Research & Data", count: "420+ tasks", color: "amber" },
+  { icon: <Globe className="w-6 h-6" />, name: "Translations", count: "310+ tasks", color: "green" },
+];
+
+const TESTIMONIALS = [
+  {
+    quote: "I earned enough to cover my monthly expenses just by helping peers with coding assignments. The platform is seamless.",
+    author: "Rahul S.",
+    college: "IIT Bombay",
+    rating: 5,
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Rahul"
+  },
+  {
+    quote: "TaskLink made it so easy to find someone to design my project presentation. The escrow system gives me complete peace of mind.",
+    author: "Sneha K.",
+    college: "VIT Vellore",
+    rating: 5,
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sneha"
+  },
+  {
+    quote: "The verified peer system is a game changer. I know I'm working with real students from trusted institutions.",
+    author: "Aniket M.",
+    college: "BITS Pilani",
+    rating: 4,
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Aniket"
+  }
+];
+
+const FAQS = [
+  {
+    question: "Is TaskLink free to join?",
+    answer: "Yes, joining TaskLink is completely free for all students. We only take a small service fee when a task is successfully completed."
+  },
+  {
+    question: "How do I get paid?",
+    answer: "Payments are held in our secure escrow system. Once the task owner approves your work, the funds are instantly released to your TaskLink wallet, which you can withdraw to your bank account."
+  },
+  {
+    question: "What if the work is not satisfactory?",
+    answer: "Our dispute resolution team is here to help. If there's an issue with the delivered work, you can raise a dispute, and we'll review the case based on the original task requirements."
+  },
+  {
+    question: "How do I know the other person is a student?",
+    answer: "We require all users to verify their identity using their official college email or ID card. This ensures a safe and trusted environment for everyone."
+  }
+];
+
+const FEATURED_TASKS = [
+  {
+    title: "Project Presentation Design",
+    category: "Design",
+    price: "₹800",
+    author: "Ishaan P.",
+    deadline: "2 days left",
+    college: "IIT Delhi",
+    icon: <Layout className="w-5 h-5" />,
+    color: "pink"
+  },
+  {
+    title: "Python Script Debugging",
+    category: "Coding",
+    price: "₹1,200",
+    author: "Aditi G.",
+    deadline: "5 hours left",
+    college: "VIT Vellore",
+    icon: <Code className="w-5 h-5" />,
+    color: "purple"
+  },
+  {
+    title: "Content Writing for Blog",
+    category: "Writing",
+    price: "₹500",
+    author: "Zayan K.",
+    deadline: "1 day left",
+    college: "MU",
+    icon: <PenTool className="w-5 h-5" />,
+    color: "blue"
+  }
+];
+
 // --- Components ---
 
 const SpotlightCard = ({ children, className = "" }: { children?: React.ReactNode, className?: string }) => {
@@ -289,6 +374,94 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
       {/* Features Bento Grid */}
       <FeatureBento />
 
+      {/* Categories Section */}
+      <div className="py-24 px-6 max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+          <div className="max-w-xl">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white text-left">Popular Categories</h2>
+            <p className="text-slate-600 dark:text-slate-400 text-lg text-left">Explore the most in-demand skills in the student economy.</p>
+          </div>
+          <Link to="/tasks" className="text-indigo-600 dark:text-indigo-400 font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+            View all tasks <ChevronRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          {CATEGORIES.map((cat, i) => (
+            <div key={i} className="group p-6 rounded-3xl bg-white dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10 dark:hover:shadow-indigo-500/5 transition-all duration-300 cursor-pointer text-center">
+              <div className={`w-12 h-12 rounded-2xl mx-auto mb-4 flex items-center justify-center transition-transform group-hover:scale-110 duration-300
+                ${cat.color === 'blue' ? 'bg-blue-50 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400' : 
+                  cat.color === 'purple' ? 'bg-purple-50 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400' :
+                  cat.color === 'pink' ? 'bg-pink-50 dark:bg-pink-500/20 text-pink-600 dark:text-pink-400' :
+                  cat.color === 'indigo' ? 'bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400' :
+                  cat.color === 'amber' ? 'bg-amber-50 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400' :
+                  'bg-green-50 dark:bg-green-500/20 text-green-600 dark:text-green-400'}`}>
+                {cat.icon}
+              </div>
+              <h3 className="font-bold text-slate-900 dark:text-white mb-1 text-sm md:text-base">{cat.name}</h3>
+              <p className="text-slate-500 dark:text-slate-500 text-xs">{cat.count}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Featured Tasks Section */}
+      <div className="py-24 px-6 max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">Trending Tasks</h2>
+          <p className="text-slate-600 dark:text-slate-400 max-w-xl mx-auto text-lg">Check out what's happening right now in the marketplace.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {FEATURED_TASKS.map((task, i) => (
+            <div key={i} className="group relative p-8 rounded-[2rem] bg-white dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-500 overflow-hidden">
+              <div className="absolute top-0 right-0 p-6">
+                <div className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                  task.color === 'pink' ? 'bg-pink-50 dark:bg-pink-500/10 text-pink-600' :
+                  task.color === 'purple' ? 'bg-purple-50 dark:bg-purple-500/10 text-purple-600' :
+                  'bg-blue-50 dark:bg-blue-500/10 text-blue-600'
+                }`}>
+                  {task.category}
+                </div>
+              </div>
+
+              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 
+                ${task.color === 'pink' ? 'bg-pink-50 dark:bg-pink-500/20 text-pink-600' :
+                  task.color === 'purple' ? 'bg-purple-50 dark:bg-purple-500/20 text-purple-600' :
+                  'bg-blue-50 dark:bg-blue-500/20 text-blue-600'}`}>
+                {task.icon}
+              </div>
+
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{task.title}</h3>
+              
+              <div className="flex items-center gap-2 mb-8 text-sm text-slate-500">
+                <MapPin className="w-4 h-4" />
+                <span>{task.college}</span>
+              </div>
+
+              <div className="flex items-center justify-between pt-6 border-t border-slate-100 dark:border-white/5">
+                <div>
+                  <p className="text-xs text-slate-400 uppercase tracking-widest font-bold mb-1">Budget</p>
+                  <p className="text-2xl font-black text-slate-900 dark:text-white">{task.price}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-xs text-slate-400 uppercase tracking-widest font-bold mb-1">Ends In</p>
+                  <p className="text-sm font-bold text-slate-700 dark:text-slate-300">{task.deadline}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <Link to="/tasks">
+            <button className="px-8 py-3 rounded-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-white/5 text-slate-600 dark:text-slate-400 font-bold transition-all">
+              Explore 1,200+ more tasks
+            </button>
+          </Link>
+        </div>
+      </div>
+
       {/* Steps / Process */}
       <div id="how-it-works" className="py-32 px-6 max-w-7xl mx-auto border-t border-slate-200 dark:border-white/5 scroll-mt-20">
         <div className="text-center mb-16">
@@ -314,6 +487,62 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
               <p className="text-slate-600 dark:text-slate-500 group-hover:text-slate-800 dark:group-hover:text-slate-300 transition-colors leading-relaxed">
                 {item.desc}
               </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Testimonials Section */}
+      <div className="py-24 px-6 bg-slate-100/50 dark:bg-[#050912] border-y border-slate-200 dark:border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">Loved by Students</h2>
+            <p className="text-slate-600 dark:text-slate-400 max-w-xl mx-auto text-lg">Hear from the thousands of students already using TaskLink.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {TESTIMONIALS.map((t, i) => (
+              <div key={i} className="p-8 rounded-3xl bg-white dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex gap-1 mb-6">
+                  {[...Array(5)].map((_, index) => (
+                    <Star key={index} className={`w-4 h-4 ${index < t.rating ? 'fill-yellow-400 text-yellow-400' : 'text-slate-200 dark:text-slate-800'}`} />
+                  ))}
+                </div>
+                <p className="text-slate-700 dark:text-slate-300 mb-8 italic text-lg leading-relaxed">"{t.quote}"</p>
+                <div className="flex items-center gap-4">
+                  <img src={t.avatar} alt={t.author} className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800" />
+                  <div>
+                    <h4 className="font-bold text-slate-900 dark:text-white">{t.author}</h4>
+                    <p className="text-xs text-slate-500 dark:text-slate-500 font-medium uppercase tracking-wider">{t.college}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* FAQ Section */}
+      <div className="py-32 px-6 max-w-4xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">Common Questions</h2>
+          <p className="text-slate-600 dark:text-slate-400 text-lg">Everything you need to know about the platform.</p>
+        </div>
+
+        <div className="space-y-4">
+          {FAQS.map((faq, i) => (
+            <div key={i} className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B101B] overflow-hidden transition-all duration-300">
+              <details className="group">
+                <summary className="flex items-center justify-between p-6 cursor-pointer list-none">
+                  <span className="font-bold text-slate-900 dark:text-white text-lg">{faq.question}</span>
+                  <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center transition-transform group-open:rotate-180">
+                    <ChevronRight className="w-4 h-4 rotate-90" />
+                  </div>
+                </summary>
+                <div className="px-6 pb-6 text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-4">
+                  {faq.answer}
+                </div>
+              </details>
             </div>
           ))}
         </div>
