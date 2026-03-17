@@ -275,8 +275,6 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-400">
             <button onClick={() => scrollToSection('features')} className="hover:text-slate-900 dark:hover:text-white transition-colors">Features</button>
             <button onClick={() => scrollToSection('how-it-works')} className="hover:text-slate-900 dark:hover:text-white transition-colors">How it works</button>
-            <Link to="/leaderboard" className="hover:text-slate-900 dark:hover:text-white transition-colors">Leaderboard</Link>
-            <Link to="/academy" className="hover:text-slate-900 dark:hover:text-white transition-colors">Academy</Link>
           </div>
 
           <div className="flex items-center gap-4">
@@ -460,39 +458,6 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
               Explore 1,200+ more tasks
             </button>
           </Link>
-        </div>
-      </div>
-
-      {/* Academy & Leaderboard CTA Section */}
-      <div className="py-24 px-6 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div className="p-10 rounded-[3rem] bg-gradient-to-br from-indigo-600 to-purple-700 text-white relative overflow-hidden group shadow-2xl shadow-indigo-500/20">
-                <div className="relative z-10">
-                    <Trophy className="w-12 h-12 mb-6 text-indigo-200" />
-                    <h2 className="text-3xl font-bold mb-4">Community Rankings</h2>
-                    <p className="text-indigo-100 mb-8 max-w-sm">See who's leading the pack and get inspired by the top earners in our student community.</p>
-                    <Link to="/leaderboard">
-                        <button className="px-6 py-3 bg-white text-indigo-600 rounded-2xl font-bold flex items-center gap-2 group-hover:gap-3 transition-all">
-                            View Leaderboard <ChevronRight className="w-4 h-4" />
-                        </button>
-                    </Link>
-                </div>
-                <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-colors"></div>
-            </div>
-
-            <div className="p-10 rounded-[3rem] bg-white dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800 relative overflow-hidden group shadow-sm hover:shadow-xl transition-all duration-500">
-                <div className="relative z-10">
-                    <BookOpen className="w-12 h-12 mb-6 text-indigo-600" />
-                    <h2 className="text-3xl font-bold mb-4 text-slate-900 dark:text-white">TaskLink Academy</h2>
-                    <p className="text-slate-600 dark:text-slate-400 mb-8 max-w-sm">Unlock your potential. Learn how to optimize your profile, set fair prices, and deliver top-tier work.</p>
-                    <Link to="/academy">
-                        <button className="px-6 py-3 bg-slate-900 dark:bg-white text-white dark:text-black rounded-2xl font-bold flex items-center gap-2 hover:gap-3 transition-all">
-                            Start Learning <ChevronRight className="w-4 h-4" />
-                        </button>
-                    </Link>
-                </div>
-                <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-indigo-500/5 rounded-full blur-3xl group-hover:bg-indigo-500/10 transition-colors"></div>
-            </div>
         </div>
       </div>
 

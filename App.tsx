@@ -22,8 +22,6 @@ const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })))
 const Safety = lazy(() => import('./pages/Safety').then(m => ({ default: m.Safety })));
 const Terms = lazy(() => import('./pages/Terms').then(m => ({ default: m.Terms })));
 const Privacy = lazy(() => import('./pages/Privacy').then(m => ({ default: m.Privacy })));
-const Academy = lazy(() => import('./pages/Academy').then(m => ({ default: m.Academy })));
-const Leaderboard = lazy(() => import('./pages/Leaderboard').then(m => ({ default: m.Leaderboard })));
 import { User, Task, Notification, TaskStatus } from './types';
 import { API, getErrorMessage } from './services/api';
 
@@ -220,8 +218,6 @@ function App() {
           {/* Public Routes */}
           <Route path="/" element={<Home user={user} darkMode={darkMode} toggleTheme={toggleTheme} />} />
           <Route path="/safety" element={<Safety />} />
-          <Route path="/academy" element={<Academy />} />
-          <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/auth" element={!user ? <Auth onLogin={handleLogin} darkMode={darkMode} toggleTheme={toggleTheme} /> : <Navigate to="/dashboard" />} />
