@@ -983,32 +983,35 @@ export const API = {
         },
 
         payoutExecutor: async (task: Task) => {
-            // Platform Revenue: 5% Commission
+            // Note: Mathematical payout logic like calculating commission and balance
+            // is now securely handled within Supabase via the process_task_payout RPC.
+            // This guarantees atomicity and bypasses strict RLS update rules.
+            const { data, error } = await supabase.rpc('process_task_payout', {
+                p_task_id: task.id
+            });
+
+            if (error) {
+                console.error("Payout RPC Error:", error);
+                throw error;
+            }
+
+            if (data && !data.success) {
+                console.warn("Payout RPC Failed:", data.error);
+                throw new Error(data.error);
+            }
+
+            // Commission calculation for logging transaction client-side.
             const commissionRate = 0.05;
             const commission = task.budget * commissionRate;
             const payout = task.budget - commission;
 
-            const { data: executor } = await supabase.from('users').select('*').eq('id', task.executorId).single();
-            const { data: poster } = await supabase.from('users').select('*').eq('id', task.posterId).single();
-
-            // 1. Credit Executor (Net Amount)
-            await supabase.from('users').update({
-                balance: Number(executor.balance) + payout,
-                tasks_completed: (executor.tasks_completed || 0) + 1
-            }).eq('id', task.executorId);
-
+            // Log the virtual transaction for the executor
             await API.wallet.addTransaction({
                 userId: task.executorId!,
                 type: 'PAYMENT_RELEASE',
                 amount: payout,
                 description: `Payment: ${task.title} (5% Platform Fee deducted)`
             });
-
-            // 2. Clear Poster Escrow (Gross Amount) — clamp to 0 to prevent negative
-            const posterEscrow = Number(poster.escrow_balance);
-            await supabase.from('users').update({
-                escrow_balance: Math.max(0, posterEscrow - task.budget)
-            }).eq('id', task.posterId);
 
             await API.notifications.send(task.executorId!, "Payment Received", `₹${payout} added to wallet (5% platform fee deducted).`, "SUCCESS");
         }
