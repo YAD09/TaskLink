@@ -1005,13 +1005,9 @@ export const API = {
             const commission = task.budget * commissionRate;
             const payout = task.budget - commission;
 
-            // Log the virtual transaction for the executor
-            await API.wallet.addTransaction({
-                userId: task.executorId!,
-                type: 'PAYMENT_RELEASE',
-                amount: payout,
-                description: `Payment: ${task.title} (5% Platform Fee deducted)`
-            });
+            // Note: The SQL RPC `process_task_payout` automatically logs the transactions
+            // for both the poster (expense) and the executor (income) directly in Postgres!
+            // No client-side `API.wallet.addTransaction` needed here.
 
             await API.notifications.send(task.executorId!, "Payment Received", `₹${payout} added to wallet (5% platform fee deducted).`, "SUCCESS");
         }
