@@ -483,7 +483,13 @@ export const API = {
                 return updatedTask;
             }
 
-            // --- GENERAL STATUS UPDATE (IN_PROGRESS, COMPLETED, PAID) ---
+            // --- SECURE PAYOUT INTERCEPT ---
+            if (currentTask && currentTask.status !== 'PAID' && updatedTask.status === 'PAID') {
+                await API.admin.payoutExecutor(updatedTask);
+                return updatedTask; // RPC handles the task status update and wallet balances securely
+            }
+
+            // --- GENERAL STATUS UPDATE (IN_PROGRESS, COMPLETED) ---
             const { data, error } = await supabase.from('tasks').update({
                 status: updatedTask.status,
                 executor_id: updatedTask.executorId,
@@ -511,9 +517,6 @@ export const API = {
             }
             if (currentTask && updatedTask.status === 'COMPLETED') {
                 await API.notifications.send(updatedTask.posterId, "Task Completed ✅", `Please review and release payment for "${updatedTask.title}".`, "SUCCESS", `/tasks/${updatedTask.id}`);
-            }
-            if (currentTask && updatedTask.status === 'PAID') {
-                await API.admin.payoutExecutor(updatedTask);
             }
 
             return updatedTask;

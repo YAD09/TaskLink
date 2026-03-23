@@ -385,9 +385,7 @@ export const TaskDetail: React.FC<TaskDetailProps> = ({ tasks, user, onUpdateTas
         // Razorpay integration is currently hosted in a separate local-only NodeJS node.
         console.info('Ignoring backend payout server fetch failure (likely running in production without API server).');
       }
-
       setShowReleaseModal(false);
-      onUpdateTask({ ...task, status: TaskStatus.PAID });
       alert('Mission Accomplished! Payment has been safely released from Escrow.');
 
     } catch (error) {
