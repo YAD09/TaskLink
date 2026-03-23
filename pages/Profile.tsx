@@ -2,7 +2,7 @@
 import React, { useState, useRef } from 'react';
 import { User, VerificationStatus, AvailabilityStatus } from '../types';
 import { Card, Button, Input, Badge } from '../components/UI';
-import { Camera, CheckCircle, Shield, Mail, School, User as UserIcon, Upload, AlertCircle, Clock, Download, Briefcase, Plus, Image as ImageIcon } from 'lucide-react';
+import { Camera, CheckCircle, Shield, Mail, School, User as UserIcon, Upload, AlertCircle, Clock, Download, Briefcase, Plus, Image as ImageIcon, Phone } from 'lucide-react';
 import { API } from '../services/api';
 
 interface ProfileProps {
@@ -15,6 +15,7 @@ export const Profile: React.FC<ProfileProps> = ({ user, onUpdateProfile }) => {
   const [name, setName] = useState(user.name);
   const [email, setEmail] = useState(user.email);
   const [college, setCollege] = useState(user.college);
+  const [phone, setPhone] = useState(user.phone || "");
   const [avatarPreview, setAvatarPreview] = useState(user.avatarUrl);
   const [bio, setBio] = useState(user.bio || "Student at " + user.college);
   const [availability, setAvailability] = useState<AvailabilityStatus>(user.availability || AvailabilityStatus.ONLINE);
@@ -53,6 +54,7 @@ export const Profile: React.FC<ProfileProps> = ({ user, onUpdateProfile }) => {
         name,
         email,
         college,
+        phone,
         avatarUrl: avatarPreview,
         availability,
         bio
@@ -170,6 +172,15 @@ export const Profile: React.FC<ProfileProps> = ({ user, onUpdateProfile }) => {
                 value={college}
                 onChange={e => setCollege(e.target.value)}
                 icon={<School className="w-4 h-4" />}
+              />
+
+              <Input
+                label="Phone Number"
+                type="tel"
+                value={phone}
+                onChange={e => setPhone(e.target.value)}
+                icon={<Phone className="w-4 h-4" />}
+                placeholder="e.g. +91 9876543210"
               />
 
               <div>
