@@ -22,7 +22,7 @@ interface HomeProps {
    REUSABLE COMPONENTS
    ═══════════════════════════════════════ */
 
-const GlassCard = ({ children, className = "", delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => {
+const GlassCard: React.FC<{ children: React.ReactNode; className?: string; delay?: number }> = ({ children, className = "", delay = 0 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -50,9 +50,7 @@ const GlassCard = ({ children, className = "", delay = 0 }: { children: React.Re
   );
 };
 
-const SectionHeading = ({ badge, title, subtitle, align = "center" }: {
-  badge?: string; title: React.ReactNode; subtitle: string; align?: "center" | "left"
-}) => (
+const SectionHeading: React.FC<{ badge?: string; title: React.ReactNode; subtitle: string; align?: "center" | "left" }> = ({ badge, title, subtitle, align = "center" }) => (
   <div className={`mb-16 ${align === "center" ? "text-center" : "text-left"}`}>
     {badge && (
       <div className={`pill-badge bg-violet-50 dark:bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-100 dark:border-violet-500/20 mb-6 ${align === "center" ? "mx-auto" : ""} w-fit`}>
@@ -69,7 +67,7 @@ const SectionHeading = ({ badge, title, subtitle, align = "center" }: {
   </div>
 );
 
-const FAQItem = ({ question, answer }: { question: string; answer: string }) => (
+const FAQItem: React.FC<{ question: string; answer: string }> = ({ question, answer }) => (
   <details className="group rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.06] overflow-hidden transition-all hover:border-violet-200 dark:hover:border-violet-500/20">
     <summary className="flex items-center justify-between p-6 cursor-pointer list-none select-none">
       <span className="font-semibold text-slate-800 dark:text-white text-[15px] pr-4">{question}</span>

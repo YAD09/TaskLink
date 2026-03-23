@@ -19,6 +19,7 @@ export const Auth: React.FC<AuthProps> = ({ onLogin, darkMode, toggleTheme }) =>
   // Form Fields
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [college, setCollege] = useState('');
 
@@ -146,10 +147,10 @@ export const Auth: React.FC<AuthProps> = ({ onLogin, darkMode, toggleTheme }) =>
         onLogin(user, rememberMe);
       } else {
         // Step 1: Initial Register
-        const result = await API.auth.register({ name, email, password, college });
+        const result = await API.auth.register({ name, email, phone, password, college });
         if (result.requiresOtp) {
           setShowOtp(true);
-          setPendingUser({ name, email, college });
+          setPendingUser({ name, email, college, phone });
           setError('');
         } else {
           // Logged in immediately (Email Confirmation Disabled)
@@ -291,6 +292,7 @@ export const Auth: React.FC<AuthProps> = ({ onLogin, darkMode, toggleTheme }) =>
                 <>
                   <Input placeholder="Full Name" value={name} onChange={e => setName(e.target.value)} required />
                   <Input placeholder="College / University" value={college} onChange={e => setCollege(e.target.value)} required />
+                  <Input type="tel" placeholder="Phone Number" value={phone} onChange={e => setPhone(e.target.value)} required />
                 </>
               )}
               <Input type="email" label="Email Address" placeholder="name@example.com" value={email} onChange={e => setEmail(e.target.value)} required />

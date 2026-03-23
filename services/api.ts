@@ -38,6 +38,7 @@ const mapUser = (row: any): User => {
         bio: row.bio,
         heardAboutUs: row.heard_about_us,
         availability: row.availability || 'ONLINE',
+        phone: row.phone_number,
         createdAt: row.created_at || new Date().toISOString()
     };
 };
@@ -69,7 +70,8 @@ const _createProfile = async (id: string, email: string, meta: any): Promise<Use
             verification_status: existingByEmail.verification_status,
             verification_doc_url: existingByEmail.verification_doc_url,
             reviews_count: existingByEmail.reviews_count,
-            tasks_completed: existingByEmail.tasks_completed
+            tasks_completed: existingByEmail.tasks_completed,
+            phone_number: existingByEmail.phone_number
         };
 
         // Insert new record with OAuth ID
@@ -96,7 +98,8 @@ const _createProfile = async (id: string, email: string, meta: any): Promise<Use
         avatar_url: anonymousAvatar,
         // Explicitly set these to null so profile completion check works
         bio: null,
-        heard_about_us: null
+        heard_about_us: null,
+        phone_number: null
     };
 
     try {
@@ -155,7 +158,8 @@ export const API = {
                     data: {
                         name: userData.name,
                         username: `TaskUser#${Math.floor(1000 + Math.random() * 9000)}`,
-                        college: userData.college
+                        college: userData.college,
+                        phone_number: userData.phone
                     }
                 }
             });
@@ -170,7 +174,7 @@ export const API = {
             if (data.user) {
                 const { data: profile } = await supabase.from('users').select('*').eq('id', data.user.id).single();
                 if (profile) return mapUser(profile);
-                return await _createProfile(data.user.id, data.user.email!, { name: pendingUser.name, college: pendingUser.college });
+                return await _createProfile(data.user.id, data.user.email!, { name: pendingUser.name, college: pendingUser.college, phone_number: pendingUser.phone });
             }
             throw new Error("Verification successful but user session missing.");
         },
@@ -203,7 +207,8 @@ export const API = {
                 avatar_url: user.avatarUrl,
                 bio: user.bio,
                 heard_about_us: user.heardAboutUs,
-                availability: user.availability
+                availability: user.availability,
+                phone_number: user.phone
             }).eq('id', user.id);
             return user;
         },
@@ -286,7 +291,7 @@ export const API = {
         getById: async (taskId: string): Promise<Task | null> => {
             const { data, error } = await supabase
                 .from('tasks')
-                .select('*, attachments(*), offers(*), comments(*), executor:executor_id(username)')
+                .select('*, attachments(*), offers(*), comments(*), poster:poster_id(phone_number), executor:executor_id(username, phone_number)')
                 .eq('id', taskId)
                 .single();
 
@@ -298,7 +303,9 @@ export const API = {
                 posterId: t.poster_id,
                 executorId: t.executor_id,
                 executorName: t.executor?.username,
+                executorPhone: t.executor?.phone_number,
                 posterName: t.poster_name || 'User',
+                posterPhone: t.poster?.phone_number,
                 budget: Number(t.budget || 0),
                 createdAt: t.created_at,
                 serviceTier: t.service_tier || 'STANDARD',

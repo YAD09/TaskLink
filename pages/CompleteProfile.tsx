@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User } from '../types';
 import { Button, Card, Input, TextArea } from '../components/UI';
-import { User as UserIcon, School, CheckCircle } from 'lucide-react';
+import { User as UserIcon, School, CheckCircle, Phone } from 'lucide-react';
 import { API, getErrorMessage } from '../services/api';
 
 interface CompleteProfileProps {
@@ -18,6 +18,7 @@ export const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, onUpdate
     // Form State
     const [name, setName] = useState(user.name || '');
     const [college, setCollege] = useState(user.college || '');
+    const [phone, setPhone] = useState(user.phone || '');
     const [bio, setBio] = useState('');
 
     const handleSubmit = async () => {
@@ -29,6 +30,7 @@ export const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, onUpdate
                 ...user,
                 name,
                 college,
+                phone,
                 bio,
             };
 
@@ -79,6 +81,14 @@ export const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, onUpdate
                             onChange={e => setCollege(e.target.value)}
                             icon={<School className="w-4 h-4" />}
                         />
+                        <Input
+                            label="Phone Number"
+                            placeholder="e.g. +91 9876543210"
+                            value={phone}
+                            onChange={e => setPhone(e.target.value)}
+                            icon={<Phone className="w-4 h-4" />}
+                            type="tel"
+                        />
                         <TextArea
                             label="Bio"
                             placeholder="Tell others about your skills and interests (e.g. I am a CS student skilled in React and Python...)"
@@ -92,7 +102,7 @@ export const CompleteProfile: React.FC<CompleteProfileProps> = ({ user, onUpdate
                         className="w-full mt-6 h-12 text-lg font-bold"
                         onClick={handleSubmit}
                         isLoading={isLoading}
-                        disabled={!name || !college || !bio}
+                        disabled={!name || !college || !phone || !bio}
                     >
                         <CheckCircle className="w-5 h-5 mr-2" /> Complete Profile
                     </Button>

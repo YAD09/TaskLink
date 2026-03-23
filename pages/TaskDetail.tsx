@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { User, Task, OfferStatus, TaskStatus, Offer, TaskType, Attachment } from '../types';
 import { Card, Button, Badge, TextArea, Modal, StarRating, CountdownTimer, FileVerifier } from '../components/UI';
-import { ShieldCheck, User as UserIcon, Clock, CheckCircle, MessageSquare, MapPin, Globe, Navigation, ExternalLink, Paperclip, FileText, Download, Star, XCircle, AlertTriangle, Play, Pause, ThumbsDown, ThumbsUp, Lock, Mic, Zap, Moon, AlertOctagon, BrainCircuit, UploadCloud, CopyCheck, Pencil } from 'lucide-react';
+import { ShieldCheck, User as UserIcon, Clock, CheckCircle, MessageSquare, MapPin, Globe, Navigation, ExternalLink, Paperclip, FileText, Download, Star, XCircle, AlertTriangle, Play, Pause, ThumbsDown, ThumbsUp, Lock, Mic, Zap, Moon, AlertOctagon, BrainCircuit, UploadCloud, CopyCheck, Pencil, Phone } from 'lucide-react';
 import * as L from 'leaflet';
 import { API, getErrorMessage } from '../services/api';
 
@@ -619,6 +619,31 @@ export const TaskDetail: React.FC<TaskDetailProps> = ({ tasks, user, onUpdateTas
                       </Button>
                     )}
                   </div>
+
+                  {/* Contact Info for Offline Tasks */}
+                  {(isPoster || isDoer) && task.status !== TaskStatus.OPEN && task.status !== TaskStatus.CANCELLED && (
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 mt-2 bg-slate-100 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-white/5 shadow-inner">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center border border-indigo-200 dark:border-indigo-500/30">
+                          <Phone className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h4 className="text-[9px] font-black text-indigo-500 dark:text-indigo-400 uppercase tracking-widest text-[10px]">
+                            {isPoster ? `Contact ${task.executorName}` : `Contact ${task.posterName}`}
+                          </h4>
+                          <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+                            {isPoster ? (task.executorPhone || 'Number hidden / not provided') : (task.posterPhone || 'Number hidden / not provided')}
+                          </p>
+                        </div>
+                      </div>
+                      {((isPoster && task.executorPhone) || (isDoer && task.posterPhone)) && (
+                        <a href={`tel:${isPoster ? task.executorPhone : task.posterPhone}`} className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-all shadow-lg shadow-indigo-600/20 active:scale-95 w-full sm:w-auto text-center">
+                          Call directly
+                        </a>
+                      )}
+                    </div>
+                  )}
+
                   {task.coordinates && (
                     <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-white/5 shadow-xl">
                       <TaskRouteMap taskCoords={task.coordinates} userCoords={userLocation} />

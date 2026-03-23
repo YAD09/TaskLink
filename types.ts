@@ -49,6 +49,7 @@ export interface User {
   name: string;
   username: string;
   email: string;
+  phone?: string;
   password?: string;
   college: string;
   verified: boolean;
@@ -62,7 +63,7 @@ export interface User {
   tasksCompleted: number;
   avatarUrl?: string;
   availability: AvailabilityStatus;
-  skills?: string[]; // For Match Score
+  skills?: string[];
   bio?: string;
   heardAboutUs?: string;
   createdAt: string;
@@ -111,6 +112,7 @@ export interface Task {
   id: string;
   posterId: string;
   posterName: string;
+  posterPhone?: string;
   title: string;
   description: string;
   category: string;
@@ -125,6 +127,7 @@ export interface Task {
   tags: string[];
   executorId?: string;
   executorName?: string;
+  executorPhone?: string;
   submissionUrl?: string;
   voiceNoteUrl?: string; // Voice instruction
   offers: Offer[];
