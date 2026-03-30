@@ -22,6 +22,15 @@ interface HomeProps {
    REUSABLE COMPONENTS
    ═══════════════════════════════════════ */
 
+const FloatingElement: React.FC<{ icon: React.ReactNode; className: string; delay?: string; duration?: string }> = ({ icon, className, delay = "0s", duration = "6s" }) => (
+  <div 
+    className={`absolute pointer-events-none opacity-20 dark:opacity-10 animate-float ${className}`}
+    style={{ animationDelay: delay, animationDuration: duration }}
+  >
+    {icon}
+  </div>
+);
+
 const GlassCard: React.FC<{ children: React.ReactNode; className?: string; delay?: number }> = ({ children, className = "", delay = 0 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -53,8 +62,8 @@ const GlassCard: React.FC<{ children: React.ReactNode; className?: string; delay
 const SectionHeading: React.FC<{ badge?: string; title: React.ReactNode; subtitle: string; align?: "center" | "left" }> = ({ badge, title, subtitle, align = "center" }) => (
   <div className={`mb-16 ${align === "center" ? "text-center" : "text-left"}`}>
     {badge && (
-      <div className={`pill-badge bg-violet-50 dark:bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-100 dark:border-violet-500/20 mb-6 ${align === "center" ? "mx-auto" : ""} w-fit`}>
-        <Sparkles className="w-3.5 h-3.5" />
+      <div className={`pill-badge bg-violet-50 dark:bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-100 dark:border-violet-500/20 mb-6 ${align === "center" ? "mx-auto" : ""} w-fit hover-scale-105 cursor-default`}>
+        <Sparkles className="w-3.5 h-3.5 animate-pulse" />
         <span>{badge}</span>
       </div>
     )}
@@ -117,8 +126,8 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
          ═══════════════════════════════════ */}
       <nav className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-white/80 dark:bg-[#0a0a1a]/80 backdrop-blur-2xl border-b border-violet-100/50 dark:border-violet-500/10 shadow-[0_1px_30px_rgba(124,92,252,0.04)]'
-          : 'bg-transparent'
+          ? 'glass-nav-scrolled py-2'
+          : 'bg-transparent py-5'
       }`}>
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           {/* Logo */}
@@ -224,6 +233,14 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
           HERO SECTION
          ═══════════════════════════════════ */}
       <section className="relative pt-36 pb-20 lg:pt-48 lg:pb-32 z-10 overflow-hidden">
+        {/* Floating Icons Background */}
+        <FloatingElement icon={<Code className="w-12 h-12" />} className="top-20 left-[10%]" delay="0s" duration="7s" />
+        <FloatingElement icon={<PenTool className="w-8 h-8" />} className="top-40 right-[15%]" delay="1s" duration="5s" />
+        <FloatingElement icon={<Globe className="w-10 h-10" />} className="bottom-20 left-[15%]" delay="2s" duration="8s" />
+        <FloatingElement icon={<Award className="w-14 h-14" />} className="bottom-40 right-[10%]" delay="0.5s" duration="6s" />
+        <FloatingElement icon={<Zap className="w-6 h-6" />} className="top-[60%] left-[5%]" delay="3s" duration="4s" />
+        <FloatingElement icon={<Layout className="w-9 h-9" />} className="top-[30%] right-[5%]" delay="1.5s" duration="9s" />
+
         {/* Hero glow */}
         <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-r from-violet-500/20 via-pink-500/15 to-amber-500/10 rounded-[100%] blur-[100px] -z-10" />
 
@@ -251,14 +268,14 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
           {/* CTA Buttons */}
           <div className="animate-fade-in-up flex flex-col sm:flex-row gap-4 justify-center items-center" style={{ animationDelay: '300ms' }}>
             <Link to={user ? "/post" : "/auth"} className="w-full sm:w-auto">
-              <button className="w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-[15px] btn-shimmer relative overflow-hidden group">
+              <button className="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-[15px] btn-shimmer btn-premium-shine relative overflow-hidden group hover:scale-105 active:scale-95 transition-all">
                 <span className="relative z-10 flex items-center justify-center gap-2.5">
                   Start Earning <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </span>
               </button>
             </Link>
             <Link to={user ? "/tasks" : "/auth"} className="w-full sm:w-auto">
-              <button className="w-full sm:w-auto px-8 py-4 bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-violet-300 dark:hover:border-violet-500/30 text-slate-700 dark:text-slate-300 rounded-2xl font-semibold text-[15px] transition-all flex items-center justify-center gap-2.5 shadow-sm hover:shadow-md">
+              <button className="w-full sm:w-auto px-8 py-4 bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-violet-300 dark:hover:border-violet-500/30 text-slate-700 dark:text-slate-300 rounded-2xl font-bold text-[15px] transition-all flex items-center justify-center gap-2.5 shadow-sm hover:shadow-xl hover:scale-105 active:scale-95">
                 Browse Tasks
               </button>
             </Link>
@@ -405,11 +422,11 @@ export const Home: React.FC<HomeProps> = ({ user, darkMode, toggleTheme }) => {
             { icon: <Search className="w-5 h-5" />, name: "Research", gradient: "from-amber-500 to-orange-500", bg: "from-amber-50 to-orange-50 dark:from-amber-500/10 dark:to-orange-500/10" },
             { icon: <Globe className="w-5 h-5" />, name: "Translation", gradient: "from-emerald-500 to-teal-500", bg: "from-emerald-50 to-teal-50 dark:from-emerald-500/10 dark:to-teal-500/10" },
           ].map((cat, i) => (
-            <GlassCard key={i} className="!p-6 cursor-pointer group text-center" delay={i * 80}>
-              <div className={`w-12 h-12 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-gradient-to-br ${cat.bg} transition-transform group-hover:scale-110 duration-300`}>
-                <span className={`bg-gradient-to-r ${cat.gradient} bg-clip-text`}>{cat.icon}</span>
+            <GlassCard key={i} className="!p-6 cursor-pointer group text-center hover-scale-105" delay={i * 80}>
+              <div className={`w-12 h-12 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-gradient-to-br ${cat.bg} transition-all group-hover:rotate-6 duration-300`}>
+                <span className={`bg-gradient-to-r ${cat.gradient} bg-clip-text transition-all group-hover:scale-110`}>{cat.icon}</span>
               </div>
-              <h3 className="font-bold text-slate-800 dark:text-white text-sm">{cat.name}</h3>
+              <h3 className="font-bold text-slate-800 dark:text-white text-sm transition-colors group-hover:text-violet-600 dark:group-hover:text-violet-400">{cat.name}</h3>
             </GlassCard>
           ))}
         </div>
